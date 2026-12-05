@@ -109,10 +109,10 @@ export const generatePostContent = createServerFn({ method: "POST" })
       console.error("generatePostContent error:", err);
       const msg = err instanceof Error ? err.message : "Could not generate suggestions. Try again.";
       if (msg.includes("GEMINI_API_KEY") || msg.toLowerCase().includes("not configured")) {
-        return { error: "AI is not configured. Add GEMINI_API_KEY in Netlify and redeploy." };
+        return { error: "AI is not configured. Add GEMINI_API_KEY on Vercel and redeploy." };
       }
       if (/api key|permission|401|403/i.test(msg)) {
-        return { error: "Gemini rejected the API key. Check GEMINI_API_KEY in Netlify." };
+        return { error: "Gemini rejected the API key. Check GEMINI_API_KEY on Vercel." };
       }
       if (/quota|resource_exhausted|429/i.test(msg)) {
         return { error: "Gemini free-tier limit hit. Try again later or enable billing in AI Studio." };

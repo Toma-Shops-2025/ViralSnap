@@ -38,3 +38,6 @@ dist-ssr
 
 # Capacitor native project (generated locally)
 /android
+
+# Vercel CLI
+.vercel

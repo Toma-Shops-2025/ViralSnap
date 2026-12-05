@@ -29,8 +29,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ActivityRouteImport } from './routes/activity'
 import { Route as AccountDeletionRouteImport } from './routes/account-deletion'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PostkitIndexRouteImport } from './routes/postkit/index'
 import { Route as LiveIndexRouteImport } from './routes/live.index'
 import { Route as UUsernameRouteImport } from './routes/u.$username'
+import { Route as PostkitCreateRouteImport } from './routes/postkit/create'
 import { Route as LiveStreamIdRouteImport } from './routes/live.$streamId'
 import { Route as BlockUserIdRouteImport } from './routes/block.$userId'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -140,6 +142,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostkitIndexRoute = PostkitIndexRouteImport.update({
+  id: '/postkit/',
+  path: '/postkit/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LiveIndexRoute = LiveIndexRouteImport.update({
   id: '/live/',
   path: '/live/',
@@ -148,6 +155,11 @@ const LiveIndexRoute = LiveIndexRouteImport.update({
 const UUsernameRoute = UUsernameRouteImport.update({
   id: '/u/$username',
   path: '/u/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostkitCreateRoute = PostkitCreateRouteImport.update({
+  id: '/postkit/create',
+  path: '/postkit/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiveStreamIdRoute = LiveStreamIdRouteImport.update({
@@ -216,8 +228,10 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/block/$userId': typeof BlockUserIdRoute
   '/live/$streamId': typeof LiveStreamIdRoute
+  '/postkit/create': typeof PostkitCreateRoute
   '/u/$username': typeof UUsernameRoute
   '/live/': typeof LiveIndexRoute
+  '/postkit/': typeof PostkitIndexRoute
   '/api/admin/moderate': typeof ApiAdminModerateRoute
   '/api/admin/restore-media': typeof ApiAdminRestoreMediaRoute
   '/report/user/$userId': typeof ReportUserUserIdRoute
@@ -248,8 +262,10 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/block/$userId': typeof BlockUserIdRoute
   '/live/$streamId': typeof LiveStreamIdRoute
+  '/postkit/create': typeof PostkitCreateRoute
   '/u/$username': typeof UUsernameRoute
   '/live': typeof LiveIndexRoute
+  '/postkit': typeof PostkitIndexRoute
   '/api/admin/moderate': typeof ApiAdminModerateRoute
   '/api/admin/restore-media': typeof ApiAdminRestoreMediaRoute
   '/report/user/$userId': typeof ReportUserUserIdRoute
@@ -281,8 +297,10 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/block/$userId': typeof BlockUserIdRoute
   '/live/$streamId': typeof LiveStreamIdRoute
+  '/postkit/create': typeof PostkitCreateRoute
   '/u/$username': typeof UUsernameRoute
   '/live/': typeof LiveIndexRoute
+  '/postkit/': typeof PostkitIndexRoute
   '/api/admin/moderate': typeof ApiAdminModerateRoute
   '/api/admin/restore-media': typeof ApiAdminRestoreMediaRoute
   '/report/user/$userId': typeof ReportUserUserIdRoute
@@ -315,8 +333,10 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/block/$userId'
     | '/live/$streamId'
+    | '/postkit/create'
     | '/u/$username'
     | '/live/'
+    | '/postkit/'
     | '/api/admin/moderate'
     | '/api/admin/restore-media'
     | '/report/user/$userId'
@@ -347,8 +367,10 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/block/$userId'
     | '/live/$streamId'
+    | '/postkit/create'
     | '/u/$username'
     | '/live'
+    | '/postkit'
     | '/api/admin/moderate'
     | '/api/admin/restore-media'
     | '/report/user/$userId'
@@ -379,8 +401,10 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/block/$userId'
     | '/live/$streamId'
+    | '/postkit/create'
     | '/u/$username'
     | '/live/'
+    | '/postkit/'
     | '/api/admin/moderate'
     | '/api/admin/restore-media'
     | '/report/user/$userId'
@@ -411,8 +435,10 @@ export interface RootRouteChildren {
   WelcomeRoute: typeof WelcomeRoute
   BlockUserIdRoute: typeof BlockUserIdRoute
   LiveStreamIdRoute: typeof LiveStreamIdRoute
+  PostkitCreateRoute: typeof PostkitCreateRoute
   UUsernameRoute: typeof UUsernameRoute
   LiveIndexRoute: typeof LiveIndexRoute
+  PostkitIndexRoute: typeof PostkitIndexRoute
   ApiAdminModerateRoute: typeof ApiAdminModerateRoute
   ApiAdminRestoreMediaRoute: typeof ApiAdminRestoreMediaRoute
   ReportUserUserIdRoute: typeof ReportUserUserIdRoute
@@ -562,6 +588,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/postkit/': {
+      id: '/postkit/'
+      path: '/postkit'
+      fullPath: '/postkit/'
+      preLoaderRoute: typeof PostkitIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/live/': {
       id: '/live/'
       path: '/live'
@@ -574,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/u/$username'
       fullPath: '/u/$username'
       preLoaderRoute: typeof UUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/postkit/create': {
+      id: '/postkit/create'
+      path: '/postkit/create'
+      fullPath: '/postkit/create'
+      preLoaderRoute: typeof PostkitCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/live/$streamId': {
@@ -668,8 +708,10 @@ const rootRouteChildren: RootRouteChildren = {
   WelcomeRoute: WelcomeRoute,
   BlockUserIdRoute: BlockUserIdRoute,
   LiveStreamIdRoute: LiveStreamIdRoute,
+  PostkitCreateRoute: PostkitCreateRoute,
   UUsernameRoute: UUsernameRoute,
   LiveIndexRoute: LiveIndexRoute,
+  PostkitIndexRoute: PostkitIndexRoute,
   ApiAdminModerateRoute: ApiAdminModerateRoute,
   ApiAdminRestoreMediaRoute: ApiAdminRestoreMediaRoute,
   ReportUserUserIdRoute: ReportUserUserIdRoute,
