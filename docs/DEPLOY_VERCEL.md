@@ -1,6 +1,16 @@
 # Deploy on Vercel
 
-ViralSnap and **PostKit** (`/postkit`) run as one **TanStack Start** app with **Nitro** (`preset: "vercel"`).
+## PostKit only (recommended while Netlify is unavailable)
+
+Use the **standalone** app in the `postkit/` folder — one secret, no Supabase:
+
+See **`postkit/README.md`**: import repo on Vercel, set **Root Directory = `postkit`**, add `GEMINI_API_KEY`, deploy.
+
+---
+
+## Full ViralSnap monorepo
+
+ViralSnap and embedded PostKit (`/postkit`) run as one **TanStack Start** app with **Nitro** (`preset: "vercel"`).
 
 ## Import the repo
 
