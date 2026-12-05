@@ -5,5 +5,6 @@ export default defineConfig({
     client: { entry: "src/app/client.tsx" },
     server: { entry: "server" },
   },
-  nitro: { preset: "netlify" },
+  // Vercel: explicit preset for local builds; Vercel CI also auto-detects TanStack Start + Nitro.
+  nitro: { preset: "vercel" },
 });

@@ -140,7 +140,7 @@ export const publishVideo = createServerFn({ method: "POST" })
       const msg = error.message || "Could not publish video";
       if (/invalid api key/i.test(msg)) {
         throw new Error(
-          "Supabase rejected the server API key. In Netlify, set SUPABASE_PUBLISHABLE_KEY to the same anon key as VITE_SUPABASE_PUBLISHABLE_KEY, then redeploy.",
+          "Supabase rejected the server API key. On Vercel, set SUPABASE_PUBLISHABLE_KEY to the same anon key as VITE_SUPABASE_PUBLISHABLE_KEY, then redeploy.",
         );
       }
       throw new Error(msg);

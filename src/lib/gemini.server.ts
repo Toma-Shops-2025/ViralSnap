@@ -1,6 +1,6 @@
 /**
  * Direct Google Gemini API (no Lovable gateway).
- * Set GEMINI_API_KEY in Netlify (from Google AI Studio).
+ * Set GEMINI_API_KEY on Vercel (from Google AI Studio).
  */
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta";

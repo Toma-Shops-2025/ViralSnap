@@ -1,7 +1,9 @@
 # AlgoRhythm — egress fixes & Supabase keys (copy/paste)
 
 Project: **AlgoRhythm-Production** (`tmpdjywsnwzivetqludd`)  
-Site: **https://myalgorhythm.online** (Netlify)
+Site: **https://myalgorhythm.online** (hosting: Vercel or Netlify — use **Project → Environment Variables** on whichever you deploy)
+
+**ViralSnap** deploys on **Vercel** — see `docs/DEPLOY_VERCEL.md`.
 
 ---
 
@@ -16,9 +18,9 @@ The service role key is **secret** — never put it in the browser, GitHub, or a
 3. Click **Reveal**, then **Copy**.  
    - It starts with `eyJ` and is a long JWT string.
 
-### Step B — Paste into Netlify
+### Step B — Paste into your host (Vercel recommended)
 
-1. Open your AlgoRhythm site in Netlify → **Site configuration** → **Environment variables**.  
+1. Open your project on **Vercel** → **Settings** → **Environment Variables** (or Netlify equivalent if still on Netlify).  
 2. Click **Add a variable** → **Add a single variable**.  
 3. Fill in:
 
