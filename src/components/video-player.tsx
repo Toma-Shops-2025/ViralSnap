@@ -1,5 +1,6 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import Hls from "hls.js";
+import { Play } from "lucide-react";
 import { PIP_REQUEST_EVENT } from "@/hooks/use-playback-preferences";
 
 interface VideoPlayerProps {
@@ -10,7 +11,6 @@ interface VideoPlayerProps {
   isNear?: boolean;
   isMuted: boolean;
   volume?: number;
-  onToggleMute: () => void;
   loop?: boolean;
   playbackRate?: number;
   onEnded?: () => void;
@@ -25,7 +25,6 @@ export function VideoPlayer({
   isNear = false,
   isMuted,
   volume = 1,
-  onToggleMute,
   loop = true,
   playbackRate = 1,
   onEnded,
@@ -33,7 +32,14 @@ export function VideoPlayer({
 }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const userPausedRef = useRef(false);
+  const [userPaused, setUserPaused] = useState(false);
   const shouldLoad = isActive || isNear;
+
+  const markUserPaused = (paused: boolean) => {
+    userPausedRef.current = paused;
+    setUserPaused(paused);
+  };
 
   // Attach / tear down media — only for the active card and its neighbors.
   useEffect(() => {
@@ -80,6 +86,7 @@ export function VideoPlayer({
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+    markUserPaused(false);
 
     if (isActive && shouldLoad) {
       try {
@@ -92,6 +99,7 @@ export function VideoPlayer({
       if (allowAutoplay) {
         void el.play().catch((err) => {
           console.warn("Video play failed:", err);
+          if (err?.name === "NotAllowedError") markUserPaused(true);
         });
       } else {
         el.pause();
@@ -128,7 +136,7 @@ export function VideoPlayer({
     el.muted = isMuted;
     el.volume = Math.min(1, Math.max(0, volume));
     el.playbackRate = playbackRate;
-    if (!isMuted) {
+    if (!isMuted && !userPausedRef.current) {
       void el.play().catch(() => {});
     }
   }, [isMuted, volume, playbackRate, isActive]);
@@ -140,7 +148,7 @@ export function VideoPlayer({
     const onVisibility = () => {
       if (document.hidden) {
         el.pause();
-      } else if (isActive && shouldLoad) {
+      } else if (isActive && shouldLoad && !userPausedRef.current) {
         el.muted = isMuted;
         el.volume = Math.min(1, Math.max(0, volume));
         void el.play().catch(() => {});
@@ -163,18 +171,36 @@ export function VideoPlayer({
         loop={loop}
         playsInline
         muted={isMuted}
-        className="h-full w-full object-cover"
+        className="pointer-events-none h-full w-full object-cover"
         onEnded={() => {
           if (isActive) onEnded?.();
         }}
+      />
+      <button
+        type="button"
+        aria-label={userPaused ? "Play video" : "Pause video"}
+        aria-hidden={!isActive}
+        tabIndex={isActive ? 0 : -1}
         onClick={() => {
           const el = videoRef.current;
-          if (el?.paused && isActive) {
+          if (!el || !isActive) return;
+          if (el.paused) {
+            markUserPaused(false);
             void el.play().catch(() => {});
+          } else {
+            markUserPaused(true);
+            el.pause();
           }
-          if (isMuted) onToggleMute();
         }}
+        className="absolute inset-0 z-[1] touch-pan-y bg-transparent"
       />
+      {isActive && userPaused && (
+        <div className="pointer-events-none absolute inset-0 z-[2] grid place-items-center">
+          <div className="grid h-16 w-16 place-items-center rounded-full bg-black/50 text-white shadow-lg backdrop-blur-sm">
+            <Play className="ml-1 h-8 w-8 fill-white" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
