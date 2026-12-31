@@ -16,7 +16,7 @@ Standalone creator tool (web today → Google Play next).
 
 ## Env
 
-Uses existing `GEMINI_API_KEY` on Vercel (see `docs/DEPLOY_VERCEL.md`).
+Uses existing `GEMINI_API_KEY` on Vercel (see `docs/DEPLOY_VERCEL.md`). Standalone deploy: `postkit/README.md`.
 
 ## Play Store path
 

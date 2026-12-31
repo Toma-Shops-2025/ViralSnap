@@ -185,7 +185,7 @@ export function PlaybackSettingsSheet({
         <PreferenceRow
           icon={Subtitles}
           label="Captions"
-          description="Show the post caption while you watch"
+          description="Caption at the bottom (2 lines). Tap to expand — no box over the video"
         >
           <Switch
             checked={showCaptions}
