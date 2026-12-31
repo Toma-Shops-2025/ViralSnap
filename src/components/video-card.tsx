@@ -70,6 +70,11 @@ export function VideoCard({
   const [reportOpen, setReportOpen] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
+  const [captionExpanded, setCaptionExpanded] = useState(false);
+
+  useEffect(() => {
+    setCaptionExpanded(false);
+  }, [video.id]);
 
   // Check initial like/follow status
   useEffect(() => {
@@ -148,6 +153,8 @@ export function VideoCard({
 
   const playbackUrl = getVideoPlaybackUrl(video);
   const posterUrl = getVideoPosterUrl(video);
+  const captionText = `${video.title ?? ""} ${video.caption ?? ""}`.trim();
+  const captionLikelyTruncated = captionText.length > 72;
 
   return (
     <div className="relative h-[100dvh] w-full shrink-0 snap-start snap-always bg-black">
@@ -164,20 +171,6 @@ export function VideoCard({
         onEnded={onEnded}
         allowAutoplay={allowAutoplay}
       />
-
-      {showCaptions && (video.caption || video.title) && (
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-28 z-[15] px-4"
-          aria-live="polite"
-        >
-          <p className="mx-auto max-w-md rounded-lg bg-black/55 px-3 py-2 text-center text-sm font-medium leading-snug text-white backdrop-blur-sm">
-            {video.title && (
-              <span className="font-bold">{video.title} </span>
-            )}
-            {video.caption}
-          </p>
-        </div>
-      )}
 
       {/* side actions */}
       {!clearDisplay && (
@@ -370,55 +363,83 @@ export function VideoCard({
       </div>
       )}
 
-      {/* bottom info + optional product link (stacked so the CTA never covers caption) */}
+      {/* Bottom metadata — short gradient band so the frame stays visible */}
       {!clearDisplay && (
-      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pb-12 pt-12">
-        <div className="space-y-2 pr-16">
-          {video.product_url && (
-            <a
-              href={video.product_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex max-w-full items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md border border-white/10"
-            >
-              <Link2 className="h-3.5 w-3.5 shrink-0 text-gold" />
-              <span className="truncate">
-                {video.product_cta || video.product_title || "Visit link"}
-              </span>
-            </a>
-          )}
-          <Link
-            to="/u/$username"
-            params={{ username: video.creator.username }}
-            className="block font-display text-base font-bold text-white hover:underline"
-          >
-            @{video.creator.username}
-          </Link>
-          {!showCaptions && (
-            <p className="line-clamp-2 text-sm text-white/90 leading-snug">
-              <span className="font-bold">{video.title}</span> {video.caption}
-            </p>
-          )}
-          {showCaptions && video.title && (
-            <p className="line-clamp-1 text-sm font-bold text-white/90">
-              {video.title}
-            </p>
-          )}
-          {video.tags && video.tags.length > 0 && (
-            <div className="flex flex-wrap gap-x-2 gap-y-0.5">
-              {video.tags.map((tag: string) => (
-                <Link
-                  key={tag}
-                  to="/"
-                  className="text-sm font-bold text-primary hover:underline"
+        <>
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-28 bg-gradient-to-t from-black/85 via-black/45 to-transparent sm:h-32"
+            aria-hidden
+          />
+          <div className="absolute inset-x-0 bottom-0 z-10 p-4 pb-12 pr-16">
+            <div className="space-y-1.5">
+              {video.product_url && (
+                <a
+                  href={video.product_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md"
                 >
-                  #{tag}
-                </Link>
-              ))}
+                  <Link2 className="h-3.5 w-3.5 shrink-0 text-gold" />
+                  <span className="truncate">
+                    {video.product_cta || video.product_title || "Visit link"}
+                  </span>
+                </a>
+              )}
+              <Link
+                to="/u/$username"
+                params={{ username: video.creator.username }}
+                className="block font-display text-base font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] hover:underline"
+              >
+                @{video.creator.username}
+              </Link>
+              {(video.caption || video.title) && (
+                <div className="min-w-0">
+                  {showCaptions ? (
+                    <button
+                      type="button"
+                      aria-expanded={captionExpanded}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCaptionExpanded((v) => !v);
+                      }}
+                      className="w-full text-left text-sm leading-snug text-white/95 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]"
+                    >
+                      <span className={captionExpanded ? "" : "line-clamp-2"}>
+                        {video.title && (
+                          <span className="font-bold">{video.title} </span>
+                        )}
+                        {video.caption}
+                      </span>
+                      {!captionExpanded && captionLikelyTruncated && (
+                        <span className="mt-0.5 block text-xs font-semibold text-white/70">
+                          Tap for full caption
+                        </span>
+                      )}
+                    </button>
+                  ) : (
+                    <p className="line-clamp-2 text-sm leading-snug text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">
+                      {video.title && <span className="font-bold">{video.title} </span>}
+                      {video.caption}
+                    </p>
+                  )}
+                </div>
+              )}
+              {video.tags && video.tags.length > 0 && (
+                <div className="flex flex-wrap gap-x-2 gap-y-0.5">
+                  {video.tags.map((tag: string) => (
+                    <Link
+                      key={tag}
+                      to="/"
+                      className="text-sm font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] hover:underline"
+                    >
+                      #{tag}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        </>
       )}
 
       <ReportDialog
