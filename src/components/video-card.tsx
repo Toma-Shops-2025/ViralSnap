@@ -36,7 +36,6 @@ interface VideoCardProps {
   isNear?: boolean;
   isMuted: boolean;
   volume?: number;
-  onToggleMute: () => void;
   loop?: boolean;
   playbackRate?: number;
   onEnded?: () => void;
@@ -52,7 +51,6 @@ export function VideoCard({
   isNear = false,
   isMuted,
   volume = 1,
-  onToggleMute,
   loop = true,
   playbackRate = 1,
   onEnded,
@@ -165,7 +163,6 @@ export function VideoCard({
         isNear={isNear}
         isMuted={isMuted}
         volume={volume}
-        onToggleMute={onToggleMute}
         loop={loop}
         playbackRate={playbackRate}
         onEnded={onEnded}
@@ -370,14 +367,14 @@ export function VideoCard({
             className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-28 bg-gradient-to-t from-black/85 via-black/45 to-transparent sm:h-32"
             aria-hidden
           />
-          <div className="absolute inset-x-0 bottom-0 z-10 p-4 pb-12 pr-16">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 pb-12 pr-16">
             <div className="space-y-1.5">
               {video.product_url && (
                 <a
                   href={video.product_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md"
+                  className="pointer-events-auto inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md"
                 >
                   <Link2 className="h-3.5 w-3.5 shrink-0 text-gold" />
                   <span className="truncate">
@@ -388,7 +385,7 @@ export function VideoCard({
               <Link
                 to="/u/$username"
                 params={{ username: video.creator.username }}
-                className="block font-display text-base font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] hover:underline"
+                className="pointer-events-auto block font-display text-base font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] hover:underline"
               >
                 @{video.creator.username}
               </Link>
@@ -402,7 +399,7 @@ export function VideoCard({
                         e.stopPropagation();
                         setCaptionExpanded((v) => !v);
                       }}
-                      className="w-full text-left text-sm leading-snug text-white/95 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]"
+                      className="pointer-events-auto w-full text-left text-sm leading-snug text-white/95 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]"
                     >
                       <span className={captionExpanded ? "" : "line-clamp-2"}>
                         {video.title && (
@@ -430,7 +427,7 @@ export function VideoCard({
                     <Link
                       key={tag}
                       to="/"
-                      className="text-sm font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] hover:underline"
+                      className="pointer-events-auto text-sm font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] hover:underline"
                     >
                       #{tag}
                     </Link>

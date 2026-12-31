@@ -1,7 +1,7 @@
 import { createFileRoute, useParams, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, useMemo, useRef } from "react";
-import { Play, Heart, Settings, LogOut, Gift, Flame, HeartHandshake, Share2, LinkIcon, X, Pencil, Trash2, Loader2, ArrowLeft, ArrowUpFromLine, SlidersHorizontal } from "lucide-react";
+import { Play, Heart, Settings, LogOut, Gift, Flame, HeartHandshake, Share2, LinkIcon, X, Pencil, Trash2, Loader2, ArrowLeft, ArrowUpFromLine, SlidersHorizontal, Volume2, VolumeX } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { usePlaybackPreferences } from "@/hooks/use-playback-preferences";
 import { PlaybackSettingsSheet } from "@/components/playback-settings-sheet";
@@ -240,7 +240,14 @@ function ProfilePage() {
           <div className="flex-1 text-center">
             <p className="font-display text-sm font-bold text-white drop-shadow">@{profile.username}'s Videos</p>
           </div>
-          <div className="w-9" />
+          <button
+            type="button"
+            aria-label={muted ? "Unmute" : "Mute"}
+            onClick={() => setMuted((value) => !value)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur"
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
         </header>
         <div ref={feedContainerRef} className="h-full snap-y snap-mandatory overflow-y-scroll no-scrollbar">
           {videos.map((v: Vid, i: number) => (
@@ -249,7 +256,6 @@ function ProfilePage() {
                 video={{ ...v, creator: profile, liked: false }}
                 isActive={i === activeIdx}
                 isMuted={muted}
-                onToggleMute={() => setMuted(!muted)}
               />
               {isMe && (
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-3">

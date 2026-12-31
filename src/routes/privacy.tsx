@@ -47,7 +47,7 @@ function PrivacyPage() {
           <li><b>Supabase</b> — database, authentication, and video file storage.</li>
           <li><b>Stripe</b> — payments, subscriptions, tax forms.</li>
           <li><b>Google Gemini</b> — AI generation of content you submit for those features.</li>
-          <li><b>Netlify</b> — hosting and edge delivery.</li>
+          <li><b>Vercel</b> — hosting and edge delivery.</li>
         </ul>
         <p>We do not sell your personal data.</p>
       </LegalSection>

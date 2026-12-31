@@ -325,7 +325,6 @@ function FeedPage() {
                 }
                 isMuted={muted}
                 volume={volume}
-                onToggleMute={toggleMute}
                 loop={!autoScroll}
                 playbackRate={playbackSpeed}
                 onEnded={
